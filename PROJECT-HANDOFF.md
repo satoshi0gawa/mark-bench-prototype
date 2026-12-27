@@ -18,6 +18,8 @@ git status -sb
 
 ## 担当別の入口
 
+移行時は[旧6チャットの引き継ぎ](docs/CHAT-HANDOFF.md)を参照し、[新規7チャットの初期プロンプト](docs/CHAT-PROMPTS.md)を担当別に使用する。
+
 | チャット | 担当 | 主な参照先 |
 | --- | --- | --- |
 | 00 PROJECT MANAGEMENT | 方針、進捗、仕様決定、リリース | [ロードマップ](docs/ROADMAP.md)、[サイト仕様](docs/SITE-SPEC.md) |
