@@ -69,17 +69,17 @@ PHASE 03の移行記録。基準は `b9f6dbeb`。01〜06が旧チャットに対
 [microcms/README.md](../microcms/README.md) · [docs/EDITORIAL-GUIDE.md](EDITORIAL-GUIDE.md) · [scripts/content/fetch-microcms.mjs](../scripts/content/fetch-microcms.mjs) · [scripts/content/sanitize-rich-text.mjs](../scripts/content/sanitize-rich-text.mjs) · [scripts/content/render-note-pages.mjs](../scripts/content/render-note-pages.mjs)
 
 - **実装・判断**　学習記録は「である調」。本人の操作と実装の説明を区別。WEB PARTS記事では公開用REFERENCESと調査資料を分け、内部導線は関連CTAに集約。旧WEB PARTSチャットのCMS原稿も担当。
-- **保留・次の作業**　下の5件を管理画面で読み取り確認し、公開版、改訂下書き、未推敲の範囲を区別する。確認中は保存・公開・破棄を行わない。
+- **保留・次の作業**　SLIDERの下書きは、表題・概要・本人の制作過程とCodexの支援範囲を推敲し、関連CTAを確認する。
 - **検証**　生成変更時は npm run check:content、npm run check:sanitize、npm run check:cms-fetch とfixtureビルド。公開後はWebhook、配信結果、記事、一覧、CTAを確認。
 
 ### 06の公開状況
 
-旧履歴では以下5件を下書き保存。PHASE 03で[公開一覧](https://satoshi0gawa.github.io/mark-bench-prototype/build-notes/note-to-self/)を照合した。管理画面には接続できず、改訂内容の反映や下書きの有無は全件未確認。
+旧履歴で下書き保存された5件について、PHASE 03の[公開一覧](https://satoshi0gawa.github.io/mark-bench-prototype/build-notes/note-to-self/)との照合後、06がmicroCMS管理画面の一覧と記事詳細を読み取り確認した。保存・公開・破棄は行っていない。
 
-| 記事 | 公開一覧での確認 |
-| --- | --- |
-| SLIDER | 該当表題を確認できず |
-| アコーディオン | 掲載あり |
-| JSタブ切り替え | 掲載あり |
-| ヘッドレスCMSを学ぶ理由 | 掲載あり |
-| 従来型CMSとヘッドレスCMSの違い | 掲載あり |
+| 記事 | 公開一覧 | 管理画面での状態 | 改訂下書き | 推敲状況 |
+| --- | --- | --- | --- | --- |
+| SLIDER | 該当表題なし | 下書き中（公開版なし） | 対象外 | 要推敲 |
+| アコーディオン | 掲載あり | 公開中 | なし | 反映済みと判断 |
+| JSタブ切り替え | 掲載あり | 公開中 | なし | 反映済みと判断 |
+| ヘッドレスCMSを学ぶ理由 | 掲載あり | 公開中 | なし | 反映済みと判断 |
+| 従来型CMSとヘッドレスCMSの違い | 掲載あり | 公開中 | なし | 反映済みと判断 |
