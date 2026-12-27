@@ -102,7 +102,8 @@ microCMSの管理対象は`NOTE to SELF`だけです。CODING NOTE、TOOLS、WEB
 - ツール追加時は一覧カード、件数、対応する検証スクリプトも更新する
 - `Placeholder Image Generator`（`tools/placeholder-image-generator.html`／ダミー画像作成）はIMAGEカテゴリに置く。[placehold.jp](https://placehold.jp/)の寸法・プリセット・色・文字の設定を参考にし、外部の画像生成URLや任意CSSを使わず、ブラウザ内で生成と保存を行う。初期値は800×450pxとPNG。各辺1〜4,096px、8,388,608画素まで。テキストは単一行・120 UTF-16コード単位までで、空欄は寸法表示、「テキストなし」は単色画像。文字サイズは自動または1〜512pxで、画像内に収まるよう縮小する
 - ダミー画像の書き出しはPNG・SVG、ブラウザでエンコードできる場合はJPEG・WebP・AVIF。SVGは外部依存のないテキストと矩形、ラスター形式はCanvasを使う。非対応形式は無効化し、出力のMIMEが要求と異なる場合は保存させない。JPEG・WebP・AVIFの品質は10〜100%。SAMPLE・CLEAR・プレビュー・容量表示・DOWNLOAD IMAGE・保存ファイル名を参照するCOPY HTMLを備える。検証は`npm run check:placeholder-image`（共通チェックにも含む）
-- 公開中30ツールのLAST UPDATEDは2026/07/24（金）を開始基準日とし、当時のTOOLS一覧順で翌7/25（土）から毎週土・日に1件ずつ、11/01（日）まで割り当てる。`js/tool.js`の`updated`と各詳細HTMLの`data-tool-updated`を`YYYY.MM.DD`で同期する。割当はツールIDに紐付く確定値とし、以後の一覧並べ替えで振り直さない。`npm run check:detail`の承認済み日付表で全30件の網羅・曜日・重複・JavaScript／HTMLの一致を検証する
+- LAST UPDATEDの初回割り当ては当初の30ツールが対象。2026/07/24（金）を基準とし、当時の一覧順で翌7/25（土）から11/01（日）まで土・日に1件ずつ割り当てた。日付はIDに紐付け、一覧の並べ替えで振り直さない。
+- 後から追加するツールは初回の割り当て表に含めず、個別に決定した日付を `js/tool.js` の `updated` と詳細HTMLの `data-tool-updated` に同じ `YYYY.MM.DD` 形式で設定する。例としてPlaceholder Image Generatorは `2026.11.16`。 `npm run check:detail` は当初30件の割り当てを検証し、全ツールで日付定義の有無とHTMLとの一致を検証する。
 - `CSS Minifier`の圧縮結果欄（`textarea[data-minifier-output]`）は背景色`#e5e7eb`・文字色`#18243b`とする
 - `CSS Minifier`（`tools/css-minifier.html`／CSS圧縮）はCSSカテゴリの先頭に置く。CSSを入力後180msで自動圧縮し、SAMPLE・CLEAR・COPY CSS、ライセンスコメント保持（初期ON）・末尾セミコロン省略（初期ON）、文字数・UTF-8バイト数・削減バイト数・削減率を表示する。上限100,000文字・括弧128段で、空欄・構文エラー・上限超過時は古い結果を消してCOPYを無効にする。エラーは行・列付きで表示し、IME変換中は処理を待つ。CLEARは入力と設定を初期化し「表示内容をリセットしました。」を通知する。処理・コピーはブラウザ内で完結し、入力CSSを実行・描画しない
 - CSS圧縮は固定版`css-tree` 3.2.1（MIT）のローカル配布を使う。字句解析で括弧・文字列・URL・コメントの閉じ忘れを検出し、構文木から空白を削減する。通常の子孫セレクター・calc演算子・文字列・URL・ネスト・@layer等を保持し、数値／色の短縮、ルール統合・並べ替え・互換性変換は行わない。CSS変数や未解析のRaw値は空白・コメントを含めて保持するため、コメント削除設定の対象外。プロパティ値の妥当性やブラウザ互換性の判定、SCSS／Less、ソースマップ再生成は対象外。一般コメントとsourceMappingURLコメントは除去し、`/*!`コメントは既定で保持する。参考は[WebToolBox](https://wtoolbox.net/src/tools/css/css-minifier/)の操作・集計構成と[CSSTree公式](https://github.com/csstree/csstree)。ベンダー更新は依存版を固定して`npm run sync:minifier-engine`を実行し、同梱MITライセンスを維持する。検証は`npm run check:minifier`
@@ -133,11 +134,16 @@ microCMSの管理対象は`NOTE to SELF`だけです。CODING NOTE、TOOLS、WEB
 - `MOTION`（`web-parts/motion.html`）は配置と内容の変化を伝える動きに特化する。並び替え、高さ補間、共有要素遷移、絞り込み時の入退場と再配置、SVGライン描画、経路移動の6パターンを収録する。SCROLL-REVEALのスクロール出現やCLICK-EFFECTSの操作反応と区分し、動きを減らす設定では最終状態を即時表示する
 - 広義の`NAVIGATION`準備中カテゴリは除去済み。HAMBURGER MENUやDROPDOWNは個別用途のカテゴリとして維持し、パンくず・ページネーション等を追加する場合も用途別に分類する
 - `BREADCRUMB`（`web-parts/breadcrumb.html`）は、スラッシュ・線の矢印・塗りつぶし矢印の区切り3種と、淡色・濃色の矢印帯2種を収録する。[CSS Stockの参照例](https://pote-chil.com/css-stock/ja/breadcrumb)をもとに、MARK BENCHの配色とテキストラベルで構成する。追加の独自パターンは`PRACTICAL`として、SPで親階層へ戻る（640px以下）・中間階層を`details`で省略／展開・長い現在地名を独立行に表示する3種を収録する。省略／展開のデモは実在するHOME→WEB PARTS→BREADCRUMBの階層で示し、中間リンクを増やしても展開領域が自然に伸びる構造にする。デモはHTMLとCSSで動作し、祖先リンクと現在地をセマンティックに区別する。KEYWORDS・検索・COPYは詳細共通スクリプトで処理する
+- FEEDBACK・MOTIONの過去の検証では1440px・1024px・390pxでデモの収まりと横溢れ、全デモ操作、KEYWORDS、全コードのCOPY、キーボード操作とコンソールエラーを確認済み。掲載コードだけの独立ページでも動作確認し、動きを抑える分岐は検証用に`matchMedia`の戻り値を再現して確認した。iPhone実機での確認は別途行う
 - FEEDBACK・MOTIONの掲載HTML・CSS・JavaScriptは実際のデモと同じ一式を維持する。各CSSブロックは単独利用に必要な基礎設定を含み、共通スタイルセクションは基礎設定の参照用とする
 - BREADCRUMBのプレビュー・コード領域の高さは詳細ページ共通設定に揃える。プレビューはPC・小型ノートPCで`13rem`、SPで`11rem`。内容に応じた高さの拡張は「中間階層を省略・展開」のプレビューだけに適用する
 - `PAGINATION`（`web-parts/pagination.html`）は番号リンク、中間省略、前後＋現在位置、先頭・末尾移動、表示範囲＋総件数、記事タイトル付き前後リンクの6パターン。分類・調査元・検証方針は[ページネーションの設計](web-parts-pagination.md)を参照する。デモはVanilla JavaScriptでサンプルのページ情報を切り替え、パターン別のURLクエリとブラウザ履歴を同期する。現在ページには`aria-current="page"`、移動できない前後リンクにはリンクを持たない`span`と`aria-disabled="true"`を使用する。KEYWORDS・検索・COPYは詳細共通スクリプトを使い、掲載HTML・CSS・JavaScriptは各パターンだけで動作する一式にする
 
 ### BUILD NOTES
+
+HOMEの `[data-build-notes-count]` はビルド時に[記事生成処理](../scripts/content/render-note-pages.mjs)が更新する。CODING NOTE一覧（`build-notes/coding-note/index.html`）の `a.coding-note-card` 数に、今回生成するNOTE to SELFの記事数を加える。BUILD NOTESに抜粋する先頭2件やディレクトリ内のファイル数は使わない。
+
+`npm run build` と `npm run build:fixture` はテストデータ、`npm run build:cms` はmicroCMSから取得した記事を使うため、合計は異なり得る。たとえば一覧5件とfixture 3件なら `08 NOTES`。公開件数をローカルの値で固定しない。[生成結果の検証](../scripts/check-note-build.mjs)で合計を照合する。
 
 - 一覧はCODING NOTE、NOTE to SELFの順に表示する
 - CODING NOTEはGit上の静的ページとして追加する
@@ -158,6 +164,8 @@ microCMSの管理対象は`NOTE to SELF`だけです。CODING NOTE、TOOLS、WEB
 - 関連リンクの矢印は、サイト内リンクに「→」、外部リンクに「↗」を使う
 
 #### CODING NOTEの作成・公開手順
+
+原稿の表現と根拠は[記事編集ガイド](EDITORIAL-GUIDE.md)で確認する。
 
 1. **制作情報を1か所に記録する。** 新規制作物は制作目的、要件、担当範囲を先に記入し、実装の判断や検証結果は作業中に追記する。掲載済みの制作物は、ポートフォリオを概要の下書きに使い、担当範囲や実装の詳細はソース・デモ・制作メモで補う。
 2. **同じ制作情報から掲載先ごとの原稿を作る。** SO-Portfolioは「何を作ったか、なぜ作ったか、自分は何をしたか」を短く伝え、「制作・実装の詳細を見る」からCODING NOTEへ案内する。CODING NOTEには、要件、採用した実装と理由、課題への対応、検証結果、学んだことを記録する。完成サイトは実際の表示や操作を確認する先とする。
@@ -222,6 +230,11 @@ npm run build
 
 ツール固有処理を変更した場合は、`package.json`に定義された対応する`check:*`も実行します。
 
+### 追加・改修時の確認事項
+
+- **TOOLS** — 一覧カードと詳細、日付、操作・エラー表示、対応する個別テストを確認し、HOMEの件数を `npm run check:tools-count` で検証する。
+- **WEB PARTS** — CATEGORYとカードの順序、パターン総数、デモ操作と掲載コード単体の再現性、キーボード・狭い画面・動きの抑制を確認する。件数は `npm run check:parts-count` で検証する。
+
 ## 8. 静的ビルド
 
 通常のローカル確認ではFixture記事を使う静的ビルドを実行します。
@@ -284,7 +297,7 @@ npm run check:seo
 
 ## 12. Git運用
 
-変更前後で差分を確認し、目的に関係するファイルだけをステージングします。
+コミットとプッシュはそれぞれ明示的な依頼に基づいて行います。変更前後で差分を確認し、目的に関係するファイルだけをステージングします。
 
 ```bash
 git status --short
@@ -307,6 +320,9 @@ git push
 
 | ファイル | 役割 |
 | --- | --- |
+| [AGENTS.md](../AGENTS.md) | Codex共通作業ルール |
+| [ROADMAP.md](ROADMAP.md) | 移行計画・未完了事項 |
+| [EDITORIAL-GUIDE.md](EDITORIAL-GUIDE.md) | 記事の表現・根拠と推敲方針 |
 | `README.md` | 公開向けの短い概要 |
 | `docs/SITE-SPEC.md` | 現行仕様と開発・公開手順の正本 |
 | `PROJECT-HANDOFF.md` | 新しいチャット・作業環境向けの再開手順 |
