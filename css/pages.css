@@ -2077,11 +2077,18 @@ body[data-page="about"] {
 .about-info-list li:nth-child(odd) { padding: var(--about-section-content-gap) 1.25rem var(--about-section-content-gap) 0; }
 .about-info-list li:nth-child(even) { padding: var(--about-section-content-gap) 0 var(--about-section-content-gap) 1.25rem; border-left: var(--about-inner-border); }
 .about-info-list li:nth-last-child(-n + 2) { border-bottom: 0; }
-.site-design-list li { position: relative; min-height: 12rem; }
+.site-design-list li { min-height: 12rem; }
 .site-design-list li > span, .site-design-list li > small { font-family: var(--font-mono); font-size: 0.6rem; }
 .site-design-list strong { display: block; width: fit-content; max-width: 100%; margin: 2rem 0 0.75rem; padding: 0.4rem 0.55rem; color: var(--color-text-inverse); font-family: var(--font-mono); font-size: 1rem; background-image: linear-gradient(var(--color-primary), var(--color-primary)); background-repeat: no-repeat; background-position: left; background-size: 100% 100%; }
 .site-design-list p { width: 100%; max-width: none; color: var(--color-text-subtle); font-size: 0.84rem; }
-.site-design-list small { position: absolute; right: 1rem; bottom: 1rem; }
+.site-design-list small { text-align: right; }
+
+@media (width > 640px) {
+  .site-design-list li { display: flex; flex-direction: column; }
+  .site-design-list p { margin-bottom: 0.75rem; }
+  .site-design-list small { margin-top: auto; }
+  .site-design-list li:nth-child(even) > small { margin-right: 1rem; }
+}
 
 .foundations { border-bottom: var(--border); }
 .foundations__content { padding: var(--about-section-content-gap) var(--page-gutter) clamp(2.5rem, 5vw, 4.5rem); }
@@ -3044,7 +3051,7 @@ body[data-page="about"] {
   .foundation-type-row { grid-template-columns: 5rem minmax(0, 1fr); }
   .foundation-layout-grid small { font-size: 0.5rem; }
   .site-design-list li { min-height: 11rem; }
-  .site-design-list li > small { position: static; display: block; margin: 0.75rem 1rem 0 0; text-align: right; }
+  .site-design-list li > small { display: block; margin: 0.75rem 1rem 0 0; }
   .spec-list li { min-height: 7rem; }
   .article-pagination { grid-template-columns: 1fr; }
   .article-pagination > * { border-right: 0; border-bottom: var(--border); }
