@@ -3044,6 +3044,7 @@ body[data-page="about"] {
   .foundation-type-row { grid-template-columns: 5rem minmax(0, 1fr); }
   .foundation-layout-grid small { font-size: 0.5rem; }
   .site-design-list li { min-height: 11rem; }
+  .site-design-list li > small { position: static; display: block; margin: 0.75rem 1rem 0 0; text-align: right; }
   .spec-list li { min-height: 7rem; }
   .article-pagination { grid-template-columns: 1fr; }
   .article-pagination > * { border-right: 0; border-bottom: var(--border); }
